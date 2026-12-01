@@ -18,5 +18,6 @@ Reliable delivery service can help build customer trust. Analyzing Olist's deliv
 
 ### Data Quality Assessment
 
-Before starting to analyze the data I ran a data quality assessment to verify that the data that's going to be used to execute the Delivery Performance Analysis is complete and consistent to ensure the results are reliable. The findings were documented in the following document: 
-[View Data Quality Assessment] (docs/data_quality.md)
+First, I performed an assessment of data completeness and consistency before conducting the delivery performance analysis.
+
+[View Data Quality Assessment](docs/data_quality.md)
