@@ -7,7 +7,7 @@
 -- Source: olist_full_dataset.olist_orders_dataset
 --
 -- Methodology:
--- First, I created a CTE to classify the orders by their status. Then, I counted how many orders where in every classification. 
+-- First, I created a CTE to classify orders by delivery performance, including only orders with a delivered status and a recorded actual delivery date. Then, I counted the number of orders in each category.
 
 WITH column_performance AS (
   SELECT
