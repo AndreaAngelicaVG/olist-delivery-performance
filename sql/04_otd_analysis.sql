@@ -29,15 +29,18 @@ WITH classified_orders AS (
 SELECT 
   COUNT(*) AS total_orders,
   SUM(
-  CASE
-    WHEN order_performance = 'Early' OR order_performance = 'On Time' THEN 1
-    ELSE 0
-  END
+    CASE
+      WHEN order_performance = 'Early' OR order_performance = 'On Time' THEN 1
+      ELSE 0
+    END
   ) AS hit_orders,
-  ROUND(AVG(
-  CASE
-    WHEN order_performance = 'Early' OR order_performance = 'On Time' THEN 1
-    ELSE 0
-  END * 100
-  ),2) AS OTD
+  ROUND(
+    AVG(
+      CASE
+        WHEN order_performance = 'Early' OR order_performance = 'On Time' THEN 1
+        ELSE 0
+      END * 100
+    ),
+    2
+  ) AS OTD
 FROM classified_orders;
