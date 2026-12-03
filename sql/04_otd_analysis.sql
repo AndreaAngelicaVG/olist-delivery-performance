@@ -7,12 +7,12 @@
 -- Source: olist_full_dataset.olist_orders_dataset
 --
 -- Methodology:
--- To calculate the percentage of Olist's completed deliveries that met the promised delivery date I only used the orders with the status
--- "delivered" and with a known actual delivery date. 
--- I'm considering as Hit Orders orders that were delivered before or on the date that was promised.
--- The percentage of On-Time Delivery was calculated using the average of "Hit Orders". 
+-- To calculate On-Time Delivery (OTD), I included only orders with
+-- a 'delivered' status and a recorded actual delivery date.
+-- Hit orders are defined as orders delivered on or before the promised date.
+-- OTD represents the percentage of evaluated orders classified as hit orders.
 
-WITH resume_performance AS (
+WITH classified_orders AS (
   SELECT
     order_id,
     DATE(order_estimated_delivery_date) AS estimated_date,
@@ -40,4 +40,4 @@ SELECT
     ELSE 0
   END * 100
   ),2) AS OTD
-FROM resume_performance;
+FROM classified_orders;
