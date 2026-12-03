@@ -9,7 +9,7 @@
 -- Methodology:
 -- First, I created a CTE to classify orders by delivery performance, including only orders with a delivered status and a recorded actual delivery date. Then, I counted the number of orders in each category.
 
-WITH resume_performance AS (
+WITH classified_orders AS (
   SELECT
     order_id,
     DATE(order_estimated_delivery_date) AS estimated_date,
@@ -26,6 +26,6 @@ WITH resume_performance AS (
 SELECT 
   order_performance,
   COUNT(*) AS count_performance
-FROM resume_performance
+FROM classified_orders
 GROUP BY order_performance
 ORDER BY count_performance DESC;
